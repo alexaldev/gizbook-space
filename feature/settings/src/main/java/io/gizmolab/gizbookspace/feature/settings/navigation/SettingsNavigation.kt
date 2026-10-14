@@ -13,6 +13,6 @@ fun NavController.navigateToSettings() {
     navigate(SettingsRoute) { launchSingleTop = true }
 }
 
-fun NavGraphBuilder.settingsScreen(onBackClick: () -> Unit) {
+fun NavGraphBuilder.settingsScreen(onBackClick: (() -> Unit)? = null) {
     composable<SettingsRoute> { SettingsScreen(onBackClick = onBackClick) }
 }

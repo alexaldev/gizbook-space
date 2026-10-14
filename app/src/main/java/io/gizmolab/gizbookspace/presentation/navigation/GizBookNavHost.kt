@@ -35,6 +35,6 @@ fun GizBookNavHost(
         favoritesScreen(onBookClick = onBookClick)
 
         bookDetailsScreen(onBackClick = navController::popBackStack)
-        settingsScreen(onBackClick = navController::popBackStack)
+        settingsScreen()
     }
 }
