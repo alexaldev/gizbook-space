@@ -1,5 +1,7 @@
 package io.gizmolab.gizbookspace.feature.settings.domain
 
-interface AboutContentRepository {
+import kotlinx.coroutines.flow.Flow
 
+interface AboutContentRepository {
+    fun observeContent(): Flow<AboutContent>
 }

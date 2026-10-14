@@ -31,9 +31,9 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 internal fun SettingsScreen(
+    modifier: Modifier = Modifier,
     onAboutTheAppClick: () -> Unit = {},
     onBackClick: (() -> Unit)? = null,
-    modifier: Modifier = Modifier,
     viewModel: SettingsViewModel = koinViewModel(),
 ) {
     val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
@@ -51,9 +51,9 @@ internal fun SettingsScreen(
 internal fun SettingsScreen(
     themeMode: ThemeMode?,
     onThemeModeClick: (ThemeMode) -> Unit,
+    modifier: Modifier = Modifier,
     onAboutTheAppClick: () -> Unit = {},
     onBackClick: (() -> Unit)? = null,
-    modifier: Modifier = Modifier,
 ) {
     Scaffold(
         modifier = modifier,
@@ -82,22 +82,25 @@ internal fun SettingsScreen(
 
 @Composable
 fun AboutSettings(
+    modifier: Modifier = Modifier,
     onAboutTheAppClick: () -> Unit = {},
 ) {
-    Text(
-        text = stringResource(R.string.settings_about),
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary,
-        modifier =
-            Modifier.padding(
-                horizontal = AppTheme.spacing.medium,
-                vertical = AppTheme.spacing.small,
-            ),
-    )
-    ListItem(
-        headlineContent = { Text(text = stringResource(R.string.settings_about_app)) },
-        modifier = Modifier.clickable(onClick = onAboutTheAppClick),
-    )
+    Column(modifier = modifier) {
+        Text(
+            text = stringResource(R.string.settings_about),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.primary,
+            modifier =
+                Modifier.padding(
+                    horizontal = AppTheme.spacing.medium,
+                    vertical = AppTheme.spacing.small,
+                ),
+        )
+        ListItem(
+            headlineContent = { Text(text = stringResource(R.string.settings_about_app)) },
+            modifier = Modifier.clickable(onClick = onAboutTheAppClick),
+        )
+    }
 }
 
 @Composable
@@ -148,4 +151,3 @@ private fun SettingsScreenPreview() {
         )
     }
 }
-

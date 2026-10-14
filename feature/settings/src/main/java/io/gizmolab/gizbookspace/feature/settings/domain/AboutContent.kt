@@ -4,10 +4,10 @@ data class AboutContent(
     val appVersion: String = "",
     val developerName: String = "",
     val developerUrl: String = "",
-    val troubleShootingContent: TroubleShootingContent = TroubleShootingContent()
+    val troubleShootingContent: TroubleShootingContent = TroubleShootingContent(),
 )
 
 data class TroubleShootingContent(
     val title: String = "",
-    val message: String = ""
+    val message: String = "",
 )

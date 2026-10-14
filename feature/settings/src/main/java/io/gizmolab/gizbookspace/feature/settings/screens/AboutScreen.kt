@@ -97,7 +97,6 @@ fun AboutScreen(
 
             FooterContent(
                 aboutContent = aboutContent,
-                modifier = modifier
             )
         }
     }
@@ -198,54 +197,57 @@ private fun FooterContent(
             )
         }
 
-        val contactUsAnnotated =
-            buildAnnotatedString {
-                append(stringResource(R.string.got_a_problem))
-                val clickable =
-                    LinkAnnotation.Clickable(
-                        tag = "contact_us",
-                        styles =
-                            TextLinkStyles(
-                                style =
-                                    SpanStyle(
-                                        color = MaterialTheme.colorScheme.primary,
-                                        textDecoration = TextDecoration.None,
-                                        fontWeight = FontWeight.SemiBold,
-                                    ),
-                            ),
-                        linkInteractionListener = { link ->
-                        },
-                    )
-                withLink(clickable) {
-                    append(" " + stringResource(R.string.contact_us))
-                }
-            }
-
-        Text(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(top = AppTheme.spacing.medium),
-            textAlign = TextAlign.Center,
-            text = contactUsAnnotated,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        ContactUsText()
     }
+}
+
+@Composable
+private fun ContactUsText(modifier: Modifier = Modifier) {
+    val contactUsAnnotated =
+        buildAnnotatedString {
+            append(stringResource(R.string.got_a_problem))
+            val clickable =
+                LinkAnnotation.Clickable(
+                    tag = "contact_us",
+                    styles =
+                        TextLinkStyles(
+                            style =
+                                SpanStyle(
+                                    color = MaterialTheme.colorScheme.primary,
+                                    textDecoration = TextDecoration.None,
+                                    fontWeight = FontWeight.SemiBold,
+                                ),
+                        ),
+                    linkInteractionListener = {},
+                )
+            withLink(clickable) {
+                append(" " + stringResource(R.string.contact_us))
+            }
+        }
+
+    Text(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .padding(top = AppTheme.spacing.medium),
+        textAlign = TextAlign.Center,
+        text = contactUsAnnotated,
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 @Preview
 @Composable
-fun AboutScreenPreview() {
+private fun AboutScreenPreview() {
     AppTheme {
         AboutScreen(
             AboutContent(
                 appVersion = "1.0.0",
                 developerName = "John Doe",
                 developerUrl = "https://example.com",
-                troubleShootingContent = TroubleShootingContent(
-                )
-            )
+                troubleShootingContent = TroubleShootingContent(),
+            ),
         )
     }
 }
