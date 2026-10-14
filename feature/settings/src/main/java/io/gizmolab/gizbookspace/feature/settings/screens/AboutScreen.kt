@@ -10,9 +10,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
@@ -23,23 +23,27 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.gizmolab.gizbookspace.core.designsystem.AppTheme
+import io.gizmolab.gizbookspace.feature.settings.AboutViewModel
 import io.gizmolab.gizbookspace.feature.settings.R
+import io.gizmolab.gizbookspace.feature.settings.domain.AboutContent
+import io.gizmolab.gizbookspace.feature.settings.domain.TroubleShootingContent
 
 @Composable
-fun AboutScreen(modifier: Modifier = Modifier) {
-    val context = LocalContext.current
-    val appVersion = context.packageManager.getPackageInfo(context.packageName, 0).versionName
+fun AboutScreenRoot(
+    viewModel: AboutViewModel,
+    modifier: Modifier = Modifier
+) {
+    val aboutContent by viewModel.aboutContent.collectAsStateWithLifecycle()
 
-    AboutScreenContent(appVersion, modifier)
+    AboutScreen(aboutContent, modifier)
 }
 
 @Composable
-fun AboutScreenContent(
-    appVersion: String?,
+fun AboutScreen(
+    aboutContent: AboutContent,
     modifier: Modifier = Modifier,
-    developerName: String = "Gizmo Lab",
-    developerUrl: String = "https://gizmolab.io",
 ) {
     Scaffold(
         modifier = modifier,
@@ -64,9 +68,8 @@ fun AboutScreenContent(
             HowItWorksContent()
 
             FooterContent(
-                developerName = developerName,
-                developerUrl = developerUrl,
-                appVersion = appVersion
+                aboutContent = aboutContent,
+                modifier = modifier
             )
         }
     }
@@ -120,23 +123,59 @@ private fun HowItWorksContent(modifier: Modifier = Modifier) {
 
 @Composable
 private fun FooterContent(
-    developerName: String,
-    developerUrl: String,
-    appVersion: String?,
+    aboutContent: AboutContent,
     modifier: Modifier = Modifier,
 ) {
-
-    Row(
+    Column(
         modifier = modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        val annotatedString =
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            val annotatedString =
+                buildAnnotatedString {
+                    append(stringResource(R.string.powered_by))
+                    val link =
+                        LinkAnnotation.Url(
+                            url = aboutContent.developerUrl,
+                            styles =
+                                TextLinkStyles(
+                                    style =
+                                        SpanStyle(
+                                            color = MaterialTheme.colorScheme.primary,
+                                            textDecoration = TextDecoration.None,
+                                            fontWeight = FontWeight.SemiBold,
+                                        ),
+                                ),
+                        )
+                    withLink(link) {
+                        append(aboutContent.developerName)
+                    }
+                }
+
+            Text(
+                text = annotatedString,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Start,
+            )
+
+            Text(
+                text = stringResource(R.string.version, aboutContent.appVersion),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = AppTheme.spacing.small),
+            )
+        }
+
+        val contactUsAnnotated =
             buildAnnotatedString {
-                append(stringResource(R.string.powered_by))
-                val link =
-                    LinkAnnotation.Url(
-                        url = developerUrl,
+                append(stringResource(R.string.got_a_problem))
+                val clickable =
+                    LinkAnnotation.Clickable(
+                        tag = "contact_us",
                         styles =
                             TextLinkStyles(
                                 style =
@@ -146,35 +185,39 @@ private fun FooterContent(
                                         fontWeight = FontWeight.SemiBold,
                                     ),
                             ),
+                        linkInteractionListener = { link ->
+                        },
                     )
-                withLink(link) {
-                    append(developerName)
+                withLink(clickable) {
+                    append(" " + stringResource(R.string.contact_us))
                 }
             }
 
         Text(
-            text = annotatedString,
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(top = AppTheme.spacing.medium),
+            textAlign = TextAlign.Center,
+            text = contactUsAnnotated,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Start,
         )
-        if (appVersion != null) {
-            Text(
-                text = "Version $appVersion",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = AppTheme.spacing.small),
-            )
-        }
     }
-
-
 }
 
 @Preview
 @Composable
-fun AboutScreenContentPreview() {
+fun AboutScreenPreview() {
     AppTheme {
-        AboutScreenContent("1.0.0")
+        AboutScreen(
+            AboutContent(
+                appVersion = "1.0.0",
+                developerName = "John Doe",
+                developerUrl = "https://example.com",
+                troubleShootingContent = TroubleShootingContent(
+                )
+            )
+        )
     }
 }
