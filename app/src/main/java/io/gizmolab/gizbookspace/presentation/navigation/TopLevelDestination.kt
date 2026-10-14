@@ -3,17 +3,17 @@ package io.gizmolab.gizbookspace.presentation.navigation
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.ui.graphics.vector.ImageVector
 import io.gizmolab.gizbookspace.R
 import io.gizmolab.gizbookspace.feature.catalogue.navigation.CatalogueRoute
-import io.gizmolab.gizbookspace.feature.favorites.navigation.FavoritesRoute
 import io.gizmolab.gizbookspace.feature.home.navigation.HomeRoute
 import io.gizmolab.gizbookspace.feature.libraries.navigation.LibrariesRoute
 import io.gizmolab.gizbookspace.feature.search.navigation.SearchRoute
+import io.gizmolab.gizbookspace.feature.settings.navigation.SettingsRoute
 import kotlin.reflect.KClass
 
 /**
@@ -30,7 +30,7 @@ enum class TopLevelDestination(
     SEARCH(SearchRoute, Icons.Default.Search, R.string.nav_search),
     CATALOGUE(CatalogueRoute, Icons.AutoMirrored.Filled.List, R.string.nav_catalogue),
     LIBRARIES(LibrariesRoute, Icons.Default.Place, R.string.nav_libraries),
-    FAVORITES(FavoritesRoute, Icons.Default.Favorite, R.string.nav_favorites),
+    SETTINGS(SettingsRoute, Icons.Default.Settings, R.string.nav_settings),
     ;
 
     val routeClass: KClass<*> get() = route::class

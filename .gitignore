@@ -1,17 +1,21 @@
-*.iml
-.gradle
-/local.properties
-./.idea
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
+# Gradle & Build outputs
+.gradle/
 build/
+**/build/
+local.properties
+
+# Android Studio / IntelliJ IDEA
+*.iml
+.idea/
+
+# Local Artifacts & Tool Caches
+.artifacts/
+
+# Native / Build tools
 /captures
 .externalNativeBuild
 .cxx
-local.properties
-.artifacts
+
+# OS generated
+.DS_Store
+Thumbs.db

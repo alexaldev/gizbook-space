@@ -5,4 +5,15 @@
     <string name="settings_theme_system">System default</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
+    <string name="settings_about">About</string>
+    <string name="settings_about_app">About the app</string>
+    <string name="our_vision">Our vision</string>
+    <string name="vision_explanation">The Open Library Network was created to bridge the gap between different lending libraries across the country. Through a single, shared network, we enable the public to search quickly and easily for books, authors, or publishers, and to know at any moment which physical library holds the copy they are looking for.</string>
+    <string name="how_it_works">How it works</string>
+    <string name="how_it_works_explanation">Each participating library manages its copies and loans using a desktop application. Together, they record their printed materials in a shared catalog, which this app also reads from.
+        \n\nThis app is the public portal of the system, offering immediate and fast access to all the information without the need to create an account or log in.</string>
+    <string name="powered_by">"Powered by: "</string>
+    <string name="got_a_problem">Got a problem?</string>
+    <string name="contact_us">Contact us</string>
+    <string name="version">Version %1$s</string>
 </resources>
