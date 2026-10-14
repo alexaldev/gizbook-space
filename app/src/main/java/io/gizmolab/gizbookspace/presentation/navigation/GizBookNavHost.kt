@@ -13,7 +13,7 @@ import io.gizmolab.gizbookspace.feature.home.navigation.homeScreen
 import io.gizmolab.gizbookspace.feature.libraries.navigation.librariesScreen
 import io.gizmolab.gizbookspace.feature.search.navigation.searchScreen
 import io.gizmolab.gizbookspace.feature.settings.navigation.navigateToSettings
-import io.gizmolab.gizbookspace.feature.settings.navigation.settingsScreen
+import io.gizmolab.gizbookspace.feature.settings.navigation.settingsGraph
 
 /** Features don't know about each other; navigation between them is wired here. */
 @Composable
@@ -35,6 +35,6 @@ fun GizBookNavHost(
         favoritesScreen(onBookClick = onBookClick)
 
         bookDetailsScreen(onBackClick = navController::popBackStack)
-        settingsScreen()
+        settingsGraph(navController = navController)
     }
 }

@@ -31,6 +31,7 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 internal fun SettingsScreen(
+    onAboutTheAppClick: () -> Unit = {},
     onBackClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel = koinViewModel(),
@@ -39,6 +40,7 @@ internal fun SettingsScreen(
     SettingsScreen(
         themeMode = themeMode,
         onThemeModeClick = viewModel::setThemeMode,
+        onAboutTheAppClick = onAboutTheAppClick,
         onBackClick = onBackClick,
         modifier = modifier,
     )
@@ -49,6 +51,7 @@ internal fun SettingsScreen(
 internal fun SettingsScreen(
     themeMode: ThemeMode?,
     onThemeModeClick: (ThemeMode) -> Unit,
+    onAboutTheAppClick: () -> Unit = {},
     onBackClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
@@ -72,7 +75,7 @@ internal fun SettingsScreen(
     ) { innerPadding ->
         Column(modifier = Modifier.padding(innerPadding).selectableGroup()) {
             ThemeSettings(themeMode, onThemeModeClick)
-            AboutSettings()
+            AboutSettings(onAboutTheAppClick = onAboutTheAppClick)
         }
     }
 }
