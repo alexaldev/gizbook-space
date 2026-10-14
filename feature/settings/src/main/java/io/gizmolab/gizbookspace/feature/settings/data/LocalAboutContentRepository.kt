@@ -26,4 +26,17 @@ class LocalAboutContentRepository(
             ))
         }
     }
+
+    override suspend fun getContent(): AboutContent {
+        val appVersion = context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "Unspecified"
+        return AboutContent(
+            appVersion = appVersion,
+            developerName = "Gizmolab",
+            developerUrl = "https://gizmolab.net/",
+            troubleShootingContent = TroubleShootingContent(
+                title = "Πρόβλημα/Σχόλιο για το Gizbook Space",
+                message = "Έκδοση εφαρμογής: $appVersion"
+            )
+        )
+    }
 }

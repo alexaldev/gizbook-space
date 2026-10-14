@@ -1,5 +1,8 @@
 package io.gizmolab.gizbookspace.feature.settings.screens
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,8 +20,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
@@ -48,6 +53,7 @@ fun AboutScreenRoot(
         aboutContent = aboutContent,
         onBackClick = onBackClick,
         modifier = modifier,
+        onContactUsClick = viewModel::onContactUsClick
     )
 }
 
@@ -56,6 +62,7 @@ fun AboutScreenRoot(
 fun AboutScreen(
     aboutContent: AboutContent,
     onBackClick: (() -> Unit)? = null,
+    onContactUsClick: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
@@ -97,6 +104,7 @@ fun AboutScreen(
 
             FooterContent(
                 aboutContent = aboutContent,
+                onContactUsClick = onContactUsClick
             )
         }
     }
@@ -152,6 +160,7 @@ private fun HowItWorksContent(modifier: Modifier = Modifier) {
 private fun FooterContent(
     aboutContent: AboutContent,
     modifier: Modifier = Modifier,
+    onContactUsClick: () -> Unit = {},
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -197,12 +206,19 @@ private fun FooterContent(
             )
         }
 
-        ContactUsText()
+        ContactUsText(
+            modifier = modifier,
+            onContactUsClick = onContactUsClick
+        )
     }
 }
 
 @Composable
-private fun ContactUsText(modifier: Modifier = Modifier) {
+private fun ContactUsText(
+    modifier: Modifier = Modifier,
+    onContactUsClick: () -> Unit = {},
+) {
+
     val contactUsAnnotated =
         buildAnnotatedString {
             append(stringResource(R.string.got_a_problem))
@@ -218,7 +234,9 @@ private fun ContactUsText(modifier: Modifier = Modifier) {
                                     fontWeight = FontWeight.SemiBold,
                                 ),
                         ),
-                    linkInteractionListener = {},
+                    linkInteractionListener = {
+                        onContactUsClick()
+                    },
                 )
             withLink(clickable) {
                 append(" " + stringResource(R.string.contact_us))
