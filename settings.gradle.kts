@@ -45,4 +45,4 @@ include(":feature:bookdetails")
 include(":feature:libraries")
 include(":feature:favorites")
 include(":feature:settings")
- 
+

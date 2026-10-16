@@ -1,16 +1,11 @@
 package io.gizmolab.gizbookspace.feature.home
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -19,17 +14,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import io.gizmolab.gizbookspace.core.designsystem.AppTheme
-import io.gizmolab.gizbookspace.core.ui.BookCard
-import io.gizmolab.gizbookspace.core.ui.ErrorState
-import io.gizmolab.gizbookspace.core.ui.LoadingState
 import io.gizmolab.gizbookspace.core.ui.PublicationViewItem
 import io.gizmolab.gizbookspace.core.ui.PublicationsList
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 internal fun HomeScreen(
-    onBookClick: (bookId: String) -> Unit,
     onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = koinViewModel(),
@@ -38,10 +28,7 @@ internal fun HomeScreen(
     val items by viewModel.testItems.collectAsStateWithLifecycle()
     HomeScreen(
         items = items,
-        uiState = uiState,
-        onBookClick = onBookClick,
         onSettingsClick = onSettingsClick,
-        onRetry = viewModel::retry,
         modifier = modifier,
     )
 }
@@ -50,10 +37,7 @@ internal fun HomeScreen(
 @Composable
 internal fun HomeScreen(
     items: List<PublicationViewItem>,
-    uiState: HomeUiState,
-    onBookClick: (bookId: String) -> Unit,
     onSettingsClick: () -> Unit,
-    onRetry: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
