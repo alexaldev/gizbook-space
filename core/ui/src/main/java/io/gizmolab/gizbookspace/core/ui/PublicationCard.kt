@@ -51,7 +51,8 @@ fun PublicationsList(
 ) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(all = 0.dp),
+        contentPadding = PaddingValues(all = AppTheme.spacing.medium),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.medium),
         content = {
             items(
                 count = items.size,
@@ -59,7 +60,7 @@ fun PublicationsList(
             ) { index ->
                 PublicationRowCard(
                     publicationViewItem = items[index],
-                    modifier = Modifier.padding(AppTheme.spacing.medium)
+
                 )
             }
         }
@@ -211,6 +212,7 @@ private fun PublicationRowCover(
                 .crossfade(true)
                 .build(),
             placeholder = painterResource(R.drawable.ic_book),
+            error = painterResource(R.drawable.ic_book),
             contentDescription = "Publication Cover",
             contentScale = ContentScale.Crop,
             alignment = Alignment.Center
