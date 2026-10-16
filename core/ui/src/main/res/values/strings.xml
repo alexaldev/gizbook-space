@@ -6,4 +6,13 @@
     <string name="core_ui_error_server">The library service had a problem. Try again later.</string>
     <string name="core_ui_error_generic">Something went wrong.</string>
     <string name="core_ui_error_disk_full">Your device is out of storage.</string>
+    <string name="book">Book</string>
+    <string name="magazine">Magazine</string>
+    <string name="brochure">Brochure</string>
+    <string name="all_copies_rented">All copies rented</string>
+    <string name="not_available">Not available in any library</string>
+    <plurals name="available_in_library">
+        <item quantity="one">Available in %d library</item>
+        <item quantity="other">Available in %d libraries</item>
+    </plurals>
 </resources>

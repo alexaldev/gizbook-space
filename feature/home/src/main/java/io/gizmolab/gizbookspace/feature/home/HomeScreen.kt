@@ -23,6 +23,8 @@ import io.gizmolab.gizbookspace.core.designsystem.AppTheme
 import io.gizmolab.gizbookspace.core.ui.BookCard
 import io.gizmolab.gizbookspace.core.ui.ErrorState
 import io.gizmolab.gizbookspace.core.ui.LoadingState
+import io.gizmolab.gizbookspace.core.ui.PublicationViewItem
+import io.gizmolab.gizbookspace.core.ui.PublicationsList
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -33,7 +35,9 @@ internal fun HomeScreen(
     viewModel: HomeViewModel = koinViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val items by viewModel.testItems.collectAsStateWithLifecycle()
     HomeScreen(
+        items = items,
         uiState = uiState,
         onBookClick = onBookClick,
         onSettingsClick = onSettingsClick,
@@ -45,6 +49,7 @@ internal fun HomeScreen(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun HomeScreen(
+    items: List<PublicationViewItem>,
     uiState: HomeUiState,
     onBookClick: (bookId: String) -> Unit,
     onSettingsClick: () -> Unit,
@@ -68,25 +73,28 @@ internal fun HomeScreen(
         },
     ) { innerPadding ->
         val contentModifier = Modifier.padding(innerPadding)
-        when (uiState) {
-            HomeUiState.Loading -> LoadingState(modifier = contentModifier)
-            is HomeUiState.Error -> ErrorState(error = uiState.error, onRetry = onRetry, modifier = contentModifier)
-            is HomeUiState.Success ->
-                LazyColumn(
-                    modifier = contentModifier,
-                    contentPadding = PaddingValues(AppTheme.spacing.medium),
-                    verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.small),
-                ) {
-                    item {
-                        Text(
-                            text = stringResource(R.string.home_newly_added),
-                            style = MaterialTheme.typography.titleLarge,
-                        )
-                    }
-                    items(uiState.newlyAdded, key = { it.id }) { book ->
-                        BookCard(book = book, onClick = { onBookClick(book.id) })
-                    }
-                }
-        }
+        PublicationsList(
+            items = items,
+        )
+//        when (uiState) {
+//            HomeUiState.Loading -> LoadingState(modifier = contentModifier)
+//            is HomeUiState.Error -> ErrorState(error = uiState.error, onRetry = onRetry, modifier = contentModifier)
+//            is HomeUiState.Success ->
+//                LazyColumn(
+//                    modifier = contentModifier,
+//                    contentPadding = PaddingValues(AppTheme.spacing.medium),
+//                    verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.small),
+//                ) {
+//                    item {
+//                        Text(
+//                            text = stringResource(R.string.home_newly_added),
+//                            style = MaterialTheme.typography.titleLarge,
+//                        )
+//                    }
+//                    items(uiState.newlyAdded, key = { it.id }) { book ->
+//                        BookCard(book = book, onClick = { onBookClick(book.id) })
+//                    }
+//                }
+//        }
     }
 }

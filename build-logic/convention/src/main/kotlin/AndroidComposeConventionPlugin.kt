@@ -17,7 +17,7 @@ class AndroidComposeConventionPlugin : Plugin<Project> {
 
             dependencies {
                 val bom = platform(libs.library("androidx-compose-bom"))
-                add("implementation", bom)
+                add("api", bom)
                 add("implementation", libs.library("androidx-compose-ui"))
                 add("implementation", libs.library("androidx-compose-ui-graphics"))
                 add("implementation", libs.library("androidx-compose-ui-tooling-preview"))
