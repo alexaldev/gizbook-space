@@ -13,6 +13,6 @@ fun NavGraphBuilder.homeScreen(
     onSettingsClick: () -> Unit,
 ) {
     composable<HomeRoute> {
-        HomeScreen(onBookClick = onBookClick, onSettingsClick = onSettingsClick)
+        HomeScreen(onSettingsClick = onSettingsClick)
     }
 }
