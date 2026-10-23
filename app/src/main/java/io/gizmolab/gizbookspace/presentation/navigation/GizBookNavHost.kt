@@ -28,7 +28,7 @@ fun GizBookNavHost(
         startDestination = HomeRoute,
         modifier = modifier,
     ) {
-        homeScreen(onBookClick = onBookClick, onSettingsClick = navController::navigateToSettings)
+        homeScreen(onSettingsClick = navController::navigateToSettings)
         searchScreen()
         catalogueScreen()
         librariesScreen()

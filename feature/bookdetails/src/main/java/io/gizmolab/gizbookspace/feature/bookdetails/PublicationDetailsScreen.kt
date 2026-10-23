@@ -27,14 +27,8 @@ import io.gizmolab.gizbookspace.feature.bookdetails.presentation.PublicationCont
 import io.gizmolab.gizbookspace.feature.bookdetails.presentation.PublicationDetail
 import io.gizmolab.gizbookspace.feature.bookdetails.presentation.PublicationDetailElement
 
-@Composable
-internal fun PublicationDetailsScreenRoot(
-    viewModel: BookDetailsViewModel,
-    modifier: Modifier = Modifier
-) {
-
-}
-
+private const val GRID_COLUMNS = 3
+private const val MOCK_TOTAL_COPIES = 3
 
 @Composable
 internal fun PublicationDetailsScreen(
@@ -90,10 +84,6 @@ fun SuccessDetailsScreen(
     }
 }
 
-// title, summary-description, contributors, publisher, edition, Year, isbn, pages, language, series, subject(s),
-
-// Now: title, summary, author, contributors; publisher, year, pages, languages . ISBN
-
 @Composable
 fun PublicationDetailsElements(
     details: List<PublicationDetailElement>,
@@ -104,7 +94,7 @@ fun PublicationDetailsElements(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
     ) {
         LazyVerticalGrid(
-            columns = GridCells.Fixed(3),
+            columns = GridCells.Fixed(GRID_COLUMNS),
             modifier = Modifier.padding(AppTheme.spacing.medium),
             verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.medium)
         ) {
@@ -117,7 +107,8 @@ fun PublicationDetailsElements(
 
 @Composable
 @Preview
-fun PublicationDetailsElementsPreview() {
+@Suppress("UnusedPrivateMember")
+private fun PublicationDetailsElementsPreview() {
     MaterialTheme {
         PublicationDetailsElements(
             details = listOf(
@@ -132,7 +123,8 @@ fun PublicationDetailsElementsPreview() {
 
 @Composable
 @Preview(showBackground = true)
-fun SuccessDetailsScreenPreview() {
+@Suppress("UnusedPrivateMember")
+private fun SuccessDetailsScreenPreview() {
     AppTheme {
         SuccessDetailsScreen(
             publicationDetails = PublicationDetails(
@@ -176,7 +168,7 @@ fun SuccessDetailsScreenPreview() {
                     LibraryAvailability(
                         "Library 3", availabilityPerLibrary = CopyAvailabilityPerLibrary(
                             2,
-                            3
+                            MOCK_TOTAL_COPIES
                         )
                     )
                 )

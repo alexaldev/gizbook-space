@@ -9,7 +9,6 @@ import kotlinx.serialization.Serializable
 data object HomeRoute
 
 fun NavGraphBuilder.homeScreen(
-    onBookClick: (bookId: String) -> Unit,
     onSettingsClick: () -> Unit,
 ) {
     composable<HomeRoute> {

@@ -214,7 +214,8 @@ fun PublicationContributorElement(
 
 @Preview
 @Composable
-fun PublicationDetailPreview() {
+@Suppress("UnusedPrivateMember")
+private fun PublicationDetailPreview() {
     AppTheme {
         PublicationDetail(element = PublicationDetailElement(description = "Pages", value = "300"))
     }
@@ -222,8 +223,10 @@ fun PublicationDetailPreview() {
 
 @Preview(showBackground = true)
 @Composable
-fun AvailabilityHeaderPreview() {
+@Suppress("UnusedPrivateMember")
+private fun AvailabilityHeaderPreview() {
     AppTheme {
         AvailabilityHeader(totalCopiesCount = 10, totalAvailable = 5)
     }
 }
+
