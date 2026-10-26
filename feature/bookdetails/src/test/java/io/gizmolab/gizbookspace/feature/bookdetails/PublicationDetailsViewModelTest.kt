@@ -12,7 +12,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.RegisterExtension
 
-class BookDetailsViewModelTest {
+class PublicationDetailsViewModelTest {
     @JvmField
     @RegisterExtension
     val mainDispatcher = MainDispatcherExtension()
@@ -25,7 +25,7 @@ class BookDetailsViewModelTest {
     private val favoritesRepository = FakeFavoritesRepository()
 
     private fun viewModel(bookId: String = TestData.dune.id) =
-        BookDetailsViewModel(
+        PublicationDetailsViewModel(
             bookId = bookId,
             bookRepository = bookRepository,
             favoritesRepository = favoritesRepository,
@@ -34,7 +34,7 @@ class BookDetailsViewModelTest {
     @Test
     fun `shows the book with the copies libraries hold`() =
         runTest {
-            viewModel().uiState.test {
+            viewModel()._uiState.test {
                 assertThat(awaitItem()).isEqualTo(
                     BookDetailsUiState.Success(
                         book = TestData.dune,
@@ -48,7 +48,7 @@ class BookDetailsViewModelTest {
     @Test
     fun `an unknown book shows not found`() =
         runTest {
-            viewModel(bookId = "missing").uiState.test {
+            viewModel(bookId = "missing")._uiState.test {
                 assertThat(awaitItem()).isEqualTo(BookDetailsUiState.Error(DataError.Network.NOT_FOUND))
             }
         }
@@ -58,7 +58,7 @@ class BookDetailsViewModelTest {
         runTest {
             val viewModel = viewModel()
 
-            viewModel.uiState.test {
+            viewModel._uiState.test {
                 assertThat((awaitItem() as BookDetailsUiState.Success).isFavorite).isEqualTo(false)
 
                 viewModel.toggleFavorite()

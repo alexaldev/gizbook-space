@@ -4,8 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
-import io.gizmolab.gizbookspace.feature.bookdetails.navigation.bookDetailsScreen
-import io.gizmolab.gizbookspace.feature.bookdetails.navigation.navigateToBookDetails
+import io.gizmolab.gizbookspace.feature.bookdetails.navigation.publicationDetailsScreen
+import io.gizmolab.gizbookspace.feature.bookdetails.navigation.navigateToPublicationDetails
 import io.gizmolab.gizbookspace.feature.catalogue.navigation.catalogueScreen
 import io.gizmolab.gizbookspace.feature.favorites.navigation.favoritesScreen
 import io.gizmolab.gizbookspace.feature.home.navigation.HomeRoute
@@ -21,20 +21,24 @@ fun GizBookNavHost(
     navController: NavHostController,
     modifier: Modifier = Modifier,
 ) {
-    val onBookClick: (String) -> Unit = { bookId -> navController.navigateToBookDetails(bookId) }
+    val onBookClick: (String) -> Unit = { bookId -> navController.navigateToPublicationDetails(bookId) }
 
     NavHost(
         navController = navController,
         startDestination = HomeRoute,
         modifier = modifier,
     ) {
-        homeScreen(onSettingsClick = navController::navigateToSettings)
+
+        homeScreen(
+            onSettingsClick = navController::navigateToSettings,
+            onPublicationClick = navController::navigateToPublicationDetails
+        )
         searchScreen()
         catalogueScreen()
         librariesScreen()
         favoritesScreen(onBookClick = onBookClick)
 
-        bookDetailsScreen(onBackClick = navController::popBackStack)
+        publicationDetailsScreen(onBackClick = navController::popBackStack)
         settingsGraph(navController = navController)
     }
 }

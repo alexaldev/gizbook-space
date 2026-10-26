@@ -11,10 +11,14 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.gizmolab.gizbookspace.core.designsystem.AppTheme
 import io.gizmolab.gizbookspace.core.model.CopyAvailabilityPerLibrary
 import io.gizmolab.gizbookspace.core.ui.ErrorState
@@ -26,9 +30,34 @@ import io.gizmolab.gizbookspace.feature.bookdetails.presentation.PublicationCont
 import io.gizmolab.gizbookspace.feature.bookdetails.presentation.PublicationContributorsList
 import io.gizmolab.gizbookspace.feature.bookdetails.presentation.PublicationDetail
 import io.gizmolab.gizbookspace.feature.bookdetails.presentation.PublicationDetailElement
+import org.koin.androidx.compose.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 private const val GRID_COLUMNS = 3
 private const val MOCK_TOTAL_COPIES = 3
+
+@Composable
+internal fun PublicationDetailsScreenRoot(
+    publicationId: String,
+    modifier: Modifier = Modifier,
+    viewModel: PublicationDetailsViewModel = koinViewModel { parametersOf(publicationId) }
+) {
+
+    val uiState: PublicationDetailsUIState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    Scaffold(
+        modifier = modifier
+    ) { innerPadding ->
+        val contentModifier = Modifier.padding(innerPadding)
+
+        PublicationDetailsScreen(
+            uiState = uiState,
+            modifier = contentModifier,
+            onLibraryClick = viewModel::onLibraryClick,
+            onContributorClick = viewModel::onContributorClick
+        )
+    }
+}
 
 @Composable
 internal fun PublicationDetailsScreen(
@@ -65,6 +94,11 @@ fun SuccessDetailsScreen(
         PublicationCover(
             url = publicationDetails.coverUrl,
             modifier = Modifier.fillMaxWidth().height(150.dp)
+        )
+        Text(
+            text = publicationDetails.title,
+            modifier = Modifier.padding(all = AppTheme.spacing.medium),
+            style = MaterialTheme.typography.headlineMedium
         )
         PublicationContributorsList(
             contributors = publicationDetails.contributors,

@@ -31,21 +31,22 @@ import io.gizmolab.gizbookspace.core.ui.LoadingState
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
+@Deprecated("Use PublicationDetailsScreen instead")
 @Composable
 internal fun BookDetailsScreen(
     bookId: String,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: BookDetailsViewModel = koinViewModel { parametersOf(bookId) },
+    viewModel: PublicationDetailsViewModel = koinViewModel { parametersOf(bookId) },
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    BookDetailsScreen(
-        uiState = uiState,
-        onBackClick = onBackClick,
-        onFavoriteClick = viewModel::toggleFavorite,
-        onRetry = viewModel::retry,
-        modifier = modifier,
-    )
+//    BookDetailsScreen(
+//        uiState = uiState,
+//        onBackClick = onBackClick,
+//        onFavoriteClick = viewModel::toggleFavorite,
+//        onRetry = viewModel::retry,
+//        modifier = modifier,
+//    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

@@ -21,6 +21,7 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 internal fun HomeScreen(
     onSettingsClick: () -> Unit,
+    onItemClick: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = koinViewModel(),
 ) {
@@ -29,6 +30,7 @@ internal fun HomeScreen(
     HomeScreen(
         items = items,
         onSettingsClick = onSettingsClick,
+        onItemClick = onItemClick,
         modifier = modifier,
     )
 }
@@ -38,6 +40,7 @@ internal fun HomeScreen(
 internal fun HomeScreen(
     items: List<PublicationViewItem>,
     onSettingsClick: () -> Unit,
+    onItemClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
@@ -59,6 +62,7 @@ internal fun HomeScreen(
         val contentModifier = Modifier.padding(innerPadding)
         PublicationsList(
             items = items,
+            onClick = onItemClick
         )
 //        when (uiState) {
 //            HomeUiState.Loading -> LoadingState(modifier = contentModifier)

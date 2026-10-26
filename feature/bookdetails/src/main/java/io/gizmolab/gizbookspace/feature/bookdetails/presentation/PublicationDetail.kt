@@ -23,8 +23,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import io.gizmolab.gizbookspace.core.designsystem.AppTheme
 import io.gizmolab.gizbookspace.core.model.AvailabilityStatus
 import io.gizmolab.gizbookspace.feature.bookdetails.R
@@ -46,19 +48,11 @@ fun AvailabilityHeader(
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold
         )
-        Row(
+        Text(
             modifier = Modifier.padding(end = AppTheme.spacing.medium),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-//            Text(
-//                text = stringResource(R.string.total_copies, totalCopiesCount),
-//            )
-//            Spacer(modifier = Modifier.size(AppTheme.spacing.small))
-            Text(
-                text = stringResource(R.string.total_available, totalAvailable, totalCopiesCount),
-            )
-        }
-
+            text = stringResource(R.string.total_available, totalAvailable, totalCopiesCount),
+            style = MaterialTheme.typography.labelSmall
+        )
     }
 }
 
@@ -153,13 +147,15 @@ fun LibraryAvailabilityListItem(
         ) {
             Text(
                 text = libraryAvailability.libraryName,
-                style = MaterialTheme.typography.titleLarge,
+                style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold
             )
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                 contentDescription = null,
-                modifier = Modifier.clickable(onClick = {onLibraryClick?.invoke(libraryAvailability)})
+                modifier = Modifier
+                    .size(16.dp)
+                    .clickable(onClick = {onLibraryClick?.invoke(libraryAvailability)})
             )
         }
         Surface(
@@ -169,7 +165,7 @@ fun LibraryAvailabilityListItem(
                 MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.errorContainer
         ) {
             Text(
-                modifier = Modifier.padding(all = AppTheme.spacing.small),
+                modifier = Modifier.padding(all = AppTheme.spacing.extraSmall),
                 style = MaterialTheme.typography.labelSmall,
                 text = textForAvailability(libraryAvailability)
             )

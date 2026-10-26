@@ -4,6 +4,7 @@ package io.gizmolab.gizbookspace.core.ui
 
 import android.content.Context
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,6 +44,7 @@ import io.gizmolab.gizbookspace.core.model.SearchResultGroup
 @Composable
 fun PublicationsList(
     items: List<PublicationViewItem>,
+    onClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(
@@ -56,6 +58,7 @@ fun PublicationsList(
             ) { index ->
                 PublicationRowCard(
                     publicationViewItem = items[index],
+                    onClick = onClick
 
                 )
             }
@@ -66,10 +69,11 @@ fun PublicationsList(
 @Composable
 private fun PublicationRowCard(
     publicationViewItem: PublicationViewItem,
-    modifier: Modifier = Modifier
+    onClick: (String) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Card(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().clickable(onClick = {onClick(publicationViewItem.id)}),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -228,6 +232,7 @@ private fun PublicationRowCardPreview() {
                 searchResultGroup = SearchResultGroup.Catalogue,
                 availabilityStatus = AvailabilityStatus.AllRented
             ),
+            onClick = {},
             modifier = Modifier.padding(AppTheme.spacing.medium)
         )
     }

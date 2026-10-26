@@ -5,24 +5,24 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptionsBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
-import io.gizmolab.gizbookspace.feature.bookdetails.BookDetailsScreen
+import io.gizmolab.gizbookspace.feature.bookdetails.PublicationDetailsScreenRoot
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class BookDetailsRoute(val bookId: String)
+data class PublicationDetailsRoute(val publicationId: String)
 
-fun NavController.navigateToBookDetails(
+fun NavController.navigateToPublicationDetails(
     bookId: String,
     builder: NavOptionsBuilder.() -> Unit = {},
 ) {
-    navigate(BookDetailsRoute(bookId), builder)
+    navigate(PublicationDetailsRoute(bookId), builder)
 }
 
-fun NavGraphBuilder.bookDetailsScreen(onBackClick: () -> Unit) {
-    composable<BookDetailsRoute> { entry ->
-        BookDetailsScreen(
-            bookId = entry.toRoute<BookDetailsRoute>().bookId,
-            onBackClick = onBackClick,
+fun NavGraphBuilder.publicationDetailsScreen(onBackClick: () -> Unit) {
+    composable<PublicationDetailsRoute> { entry ->
+        PublicationDetailsScreenRoot(
+            publicationId = entry.toRoute<PublicationDetailsRoute>().publicationId,
+//            onBackClick = onBackClick,
         )
     }
 }

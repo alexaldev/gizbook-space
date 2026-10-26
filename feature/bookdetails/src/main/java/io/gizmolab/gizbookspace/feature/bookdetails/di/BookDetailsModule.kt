@@ -1,12 +1,12 @@
 package io.gizmolab.gizbookspace.feature.bookdetails.di
 
-import io.gizmolab.gizbookspace.feature.bookdetails.BookDetailsViewModel
+import io.gizmolab.gizbookspace.feature.bookdetails.PublicationDetailsViewModel
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 val bookDetailsModule =
     module {
         viewModel { (bookId: String) ->
-            BookDetailsViewModel(bookId = bookId, bookRepository = get(), favoritesRepository = get())
+            PublicationDetailsViewModel(publicationId = bookId, bookRepository = get(), favoritesRepository = get())
         }
     }

@@ -10,8 +10,12 @@ data object HomeRoute
 
 fun NavGraphBuilder.homeScreen(
     onSettingsClick: () -> Unit,
+    onPublicationClick: (String) -> Unit
 ) {
     composable<HomeRoute> {
-        HomeScreen(onSettingsClick = onSettingsClick)
+        HomeScreen(
+            onSettingsClick = onSettingsClick,
+            onItemClick = onPublicationClick
+        )
     }
 }
