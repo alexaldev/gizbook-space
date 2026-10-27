@@ -14,17 +14,23 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -53,6 +59,7 @@ private const val MOCK_TOTAL_COPIES = 3
 @Composable
 internal fun PublicationDetailsScreenRoot(
     publicationId: String,
+    onOverviewClick: (title: String, overview: String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: PublicationDetailsViewModel = koinViewModel { parametersOf(publicationId) }
 ) {
@@ -68,7 +75,8 @@ internal fun PublicationDetailsScreenRoot(
             uiState = uiState,
             modifier = contentModifier,
             onLibraryClick = viewModel::onLibraryClick,
-            onContributorClick = viewModel::onContributorClick
+            onContributorClick = viewModel::onContributorClick,
+            onOverviewClick = onOverviewClick
         )
     }
 }
@@ -78,7 +86,8 @@ internal fun PublicationDetailsScreen(
     uiState: PublicationDetailsUIState,
     modifier: Modifier = Modifier,
     onLibraryClick: (LibraryAvailability) -> Unit = {},
-    onContributorClick: (PublicationContributorElement) -> Unit = {}
+    onContributorClick: (PublicationContributorElement) -> Unit = {},
+    onOverviewClick: (title: String, overview: String) -> Unit = { _, _ -> }
 ) {
     when (uiState) {
         is PublicationDetailsUIState.Error -> ErrorState(error = uiState.error, modifier)
@@ -88,6 +97,7 @@ internal fun PublicationDetailsScreen(
                 uiState.publicationDetails,
                 onLibraryClick = onLibraryClick,
                 onContributorClick = onContributorClick,
+                onOverviewClick = onOverviewClick,
                 modifier = modifier
             )
         }
@@ -99,7 +109,8 @@ private fun SuccessDetailsScreen(
     publicationDetails: PublicationDetails,
     modifier: Modifier = Modifier,
     onLibraryClick: (LibraryAvailability) -> Unit = {},
-    onContributorClick: (PublicationContributorElement) -> Unit = {}
+    onContributorClick: (PublicationContributorElement) -> Unit = {},
+    onOverviewClick: (title: String, overview: String) -> Unit = { _, _ -> }
 ) {
     Column(
         modifier = modifier
@@ -112,7 +123,7 @@ private fun SuccessDetailsScreen(
         TitleAndOverview(
             title = publicationDetails.title,
             overview = publicationDetails.overview,
-            onOverviewClick = {}
+            onOverviewClick = { onOverviewClick(publicationDetails.title, publicationDetails.overview) }
         )
 
         PublicationContributorsList(
@@ -158,7 +169,9 @@ private fun TitleAndOverview(
         )
 
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onOverviewClick),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -176,7 +189,45 @@ private fun TitleAndOverview(
                 contentDescription = null,
                 modifier = Modifier
                     .size(16.dp)
-                    .clickable(onClick = onOverviewClick)
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun PublicationOverviewScreen(
+    title: String,
+    overview: String,
+    onBackClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Scaffold(
+        modifier = modifier,
+        topBar = {
+            TopAppBar(
+                title = { Text(text = stringResource(R.string.overview_of_title, title)) },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.bookdetails_back),
+                        )
+                    }
+                },
+            )
+        },
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .verticalScroll(rememberScrollState())
+                .padding(AppTheme.spacing.medium),
+        ) {
+            Text(
+                text = overview,
+                style = MaterialTheme.typography.bodyLarge,
             )
         }
     }

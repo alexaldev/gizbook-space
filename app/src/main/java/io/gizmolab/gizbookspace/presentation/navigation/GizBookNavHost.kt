@@ -6,6 +6,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import io.gizmolab.gizbookspace.feature.bookdetails.navigation.publicationDetailsScreen
 import io.gizmolab.gizbookspace.feature.bookdetails.navigation.navigateToPublicationDetails
+import io.gizmolab.gizbookspace.feature.bookdetails.navigation.PublicationOverviewRoute
 import io.gizmolab.gizbookspace.feature.catalogue.navigation.catalogueScreen
 import io.gizmolab.gizbookspace.feature.favorites.navigation.favoritesScreen
 import io.gizmolab.gizbookspace.feature.home.navigation.HomeRoute
@@ -38,7 +39,12 @@ fun GizBookNavHost(
         librariesScreen()
         favoritesScreen(onBookClick = onBookClick)
 
-        publicationDetailsScreen(onBackClick = navController::popBackStack)
+        publicationDetailsScreen(
+            onBackClick = navController::popBackStack,
+            onOverviewClick = { title, overview ->
+                navController.navigate(PublicationOverviewRoute(title, overview))
+            }
+        )
         settingsGraph(navController = navController)
     }
 }
