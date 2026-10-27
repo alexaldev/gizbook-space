@@ -18,5 +18,6 @@ data class PublicationDetails(
     val details: List<PublicationDetailElement>,
     val totalCopies: Int,
     val totalAvailable: Int,
-    val availabilityPerLibrary: List<LibraryAvailability>
+    val availabilityPerLibrary: List<LibraryAvailability>,
+    val overview: String
 )

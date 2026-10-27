@@ -2,9 +2,6 @@ package io.gizmolab.gizbookspace.feature.bookdetails
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.github.michaelbull.result.andThen
-import com.github.michaelbull.result.fold
-import com.github.michaelbull.result.map
 import io.gizmolab.gizbookspace.core.common.DataError
 import io.gizmolab.gizbookspace.core.data.repository.BookRepository
 import io.gizmolab.gizbookspace.core.data.repository.FavoritesRepository
@@ -80,30 +77,18 @@ internal class PublicationDetailsViewModel(
                         ),
                         totalCopies = 5,
                         totalAvailable = 3,
-                        availabilityPerLibrary = listOf(
-                            LibraryAvailability(
-                                "Library 1", availabilityPerLibrary = CopyAvailabilityPerLibrary(
-                                    1,
-                                    1
-                                )
-                            ),
-                            LibraryAvailability(
-                                "Library 2", availabilityPerLibrary = CopyAvailabilityPerLibrary(
-                                    0,
-                                    1
-                                )
-                            ),
-                            LibraryAvailability(
-                                "Library 3", availabilityPerLibrary = CopyAvailabilityPerLibrary(
-                                    2,
-                                    3
-                                )
+                        availabilityPerLibrary = List(20) { LibraryAvailability(
+                            "Library $it", availabilityPerLibrary = CopyAvailabilityPerLibrary(
+                                1,
+                                1
                             )
-                        )
+                        )  },
+                        overview = "This is the overview of the book"
                     ),
                 )
             }
         }
+
     }
 
     private companion object {
