@@ -16,6 +16,15 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
             extensions.configure<ApplicationExtension> {
                 configureAndroid(this)
                 defaultConfig.targetSdk = TARGET_SDK
+                packaging {
+                    resources {
+                        excludes += listOf(
+                            "/META-INF/{AL2.0,LGPL2.1}",
+                            "/META-INF/LICENSE.md",
+                            "/META-INF/LICENSE-notice.md",
+                        )
+                    }
+                }
             }
         }
     }

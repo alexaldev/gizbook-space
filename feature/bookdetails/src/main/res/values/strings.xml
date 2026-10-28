@@ -8,4 +8,10 @@
     <string name="bookdetails_shelf">Shelf %1$s</string>
     <string name="bookdetails_available">Available</string>
     <string name="bookdetails_on_loan">On loan</string>
+    <string name="availability_per_library">Availability per library</string>
+    <string name="total_copies">Copies: %1$s</string>
+    <string name="total_available">Available: %d/%d</string>
+    <string name="all_rented">All rented</string>
+    <string name="copies_left_from_available">%d left from %d</string>
+    <string name="overview_of_title">Overview of %1$s</string>
 </resources>

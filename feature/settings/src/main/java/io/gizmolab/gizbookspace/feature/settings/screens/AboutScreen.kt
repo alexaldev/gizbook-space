@@ -159,11 +159,10 @@ private fun HowItWorksContent(modifier: Modifier = Modifier) {
 @Composable
 private fun FooterContent(
     aboutContent: AboutContent,
-    modifier: Modifier = Modifier,
     onContactUsClick: () -> Unit = {},
 ) {
     Column(
-        modifier = modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -207,7 +206,6 @@ private fun FooterContent(
         }
 
         ContactUsText(
-            modifier = modifier,
             onContactUsClick = onContactUsClick
         )
     }

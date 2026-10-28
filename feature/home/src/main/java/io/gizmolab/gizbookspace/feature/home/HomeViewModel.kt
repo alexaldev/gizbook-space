@@ -6,6 +6,8 @@ import com.github.michaelbull.result.fold
 import io.gizmolab.gizbookspace.core.common.DataError
 import io.gizmolab.gizbookspace.core.data.repository.BookRepository
 import io.gizmolab.gizbookspace.core.model.Book
+import io.gizmolab.gizbookspace.core.testing.TestData
+import io.gizmolab.gizbookspace.core.ui.PublicationViewItem
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -14,6 +16,9 @@ import kotlinx.coroutines.launch
 internal class HomeViewModel(
     private val bookRepository: BookRepository,
 ) : ViewModel() {
+
+    val testItems = MutableStateFlow<List<PublicationViewItem>>(emptyList())
+
     private val _uiState = MutableStateFlow<HomeUiState>(HomeUiState.Loading)
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 
@@ -24,6 +29,9 @@ internal class HomeViewModel(
     fun retry() = load()
 
     private fun load() {
+
+        testItems.value = TestData.publicationViewItems
+
         _uiState.value = HomeUiState.Loading
         viewModelScope.launch {
             _uiState.value =
