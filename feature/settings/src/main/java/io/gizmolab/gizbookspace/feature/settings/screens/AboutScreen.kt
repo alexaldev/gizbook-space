@@ -93,7 +93,7 @@ fun AboutScreen(
         ) {
             Text(
                 modifier = Modifier.fillMaxWidth(),
-                text = "Open Library Network",
+                text = stringResource(R.string.open_library_network),
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.primary,

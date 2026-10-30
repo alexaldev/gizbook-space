@@ -118,7 +118,7 @@ private fun PublicationRowCard(
 }
 
 @Composable
-private fun Availability(
+fun Availability(
     availabilityStatus: AvailabilityStatus,
     modifier: Modifier = Modifier
 ) {
@@ -193,8 +193,6 @@ private fun textForPublicationType(context: Context, type: PublicationType) = wh
     PublicationType.Brochure -> context.getString(R.string.brochure)
 }
 
-
-
 @Composable
 fun PublicationCover(
     modifier: Modifier = Modifier,
@@ -237,4 +235,3 @@ private fun PublicationRowCardPreview() {
         )
     }
 }
-
