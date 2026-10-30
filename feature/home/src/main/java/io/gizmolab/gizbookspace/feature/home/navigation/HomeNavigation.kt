@@ -9,13 +9,13 @@ import kotlinx.serialization.Serializable
 data object HomeRoute
 
 fun NavGraphBuilder.homeScreen(
-    onSettingsClick: () -> Unit,
+    onCatalogueClick: () -> Unit,
     onPublicationClick: (String) -> Unit
 ) {
     composable<HomeRoute> {
         HomeScreenRoot(
             onPublicationClick = onPublicationClick,
-            onCatalogueClick = {}
+            onCatalogueClick = onCatalogueClick
         )
     }
 }
