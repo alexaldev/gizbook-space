@@ -15,6 +15,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -146,9 +147,8 @@ private fun RecentlySeenSection(
     onCatalogueClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
+    Box(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.small)
     ) {
         Text(
             text = stringResource(R.string.home_recently_seen),
@@ -181,7 +181,13 @@ private fun RecentlySeenSection(
                 } else {
                     Button(
                         onClick = onCatalogueClick,
-                        modifier = Modifier.padding(vertical = AppTheme.spacing.small)
+                        modifier = Modifier
+                            .padding(vertical = AppTheme.spacing.large)
+                            .align(Alignment.Center),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.9f)
+                        ),
+
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically
@@ -212,10 +218,11 @@ private fun HomeScreenPreview() {
                         PublicationViewItem("2", "", "Book 2")
                     )
                 ),
-                recentlySeen = PublicationListState.Success(listOf(
-                    PublicationViewItem("1", "", "Book 1"),
-                    PublicationViewItem("2", "", "Book 2")
-                ))
+                recentlySeen = PublicationListState.Success(listOf()
+//                    PublicationViewItem("1", "", "Book 1"),
+//                    PublicationViewItem("2", "", "Book 2")
+//                )
+            )
             ),
             onPublicationClick = {},
             onCatalogueClick = {}
