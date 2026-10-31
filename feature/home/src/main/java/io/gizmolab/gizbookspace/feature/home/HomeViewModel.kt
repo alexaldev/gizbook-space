@@ -1,52 +1,86 @@
 package io.gizmolab.gizbookspace.feature.home
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import com.github.michaelbull.result.fold
-import io.gizmolab.gizbookspace.core.common.DataError
-import io.gizmolab.gizbookspace.core.data.repository.BookRepository
-import io.gizmolab.gizbookspace.core.model.Book
-import io.gizmolab.gizbookspace.core.testing.TestData
-import io.gizmolab.gizbookspace.core.ui.PublicationViewItem
+import io.gizmolab.gizbookspace.core.model.AvailabilityStatus
+import io.gizmolab.gizbookspace.feature.home.presentation.PublicationViewItem
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.update
 
-internal class HomeViewModel(
-    private val bookRepository: BookRepository,
-) : ViewModel() {
+internal class HomeViewModel : ViewModel() {
 
-    val testItems = MutableStateFlow<List<PublicationViewItem>>(emptyList())
-
-    private val _uiState = MutableStateFlow<HomeUiState>(HomeUiState.Loading)
-    val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
+    val homeState: StateFlow<HomeState>
+        field = MutableStateFlow(HomeState())
 
     init {
-        load()
+        loadData()
     }
 
-    fun retry() = load()
+    fun loadData() {
+        homeState.value = HomeState(
+            recentlyAdded = PublicationListState.Success(
+                items = sampleRecentlyAdded,
+            ),
+            recentlySeen = PublicationListState.Success(
+                items = emptyList(),
+            )
+        )
+    }
 
-    private fun load() {
+    fun setRecentlyAddedState(state: PublicationListState) {
+        homeState.update { it.copy(recentlyAdded = state) }
+    }
 
-        testItems.value = TestData.publicationViewItems
+    fun setRecentlySeenState(state: PublicationListState) {
+        homeState.update { it.copy(recentlySeen = state) }
+    }
 
-        _uiState.value = HomeUiState.Loading
-        viewModelScope.launch {
-            _uiState.value =
-                bookRepository.getNewlyAdded().fold(
-                    success = { HomeUiState.Success(newlyAdded = it) },
-                    failure = { HomeUiState.Error(it) },
-                )
-        }
+    companion object {
+        val sampleRecentlyAdded = listOf(
+            PublicationViewItem(
+                id = "1",
+                coverUrl = "https://picsum.photos/200/300",
+                title = "The Great Gatsby",
+                availabilityStatus = AvailabilityStatus.Available(3),
+            ),
+            PublicationViewItem(
+                id = "2",
+                coverUrl = "https://picsum.photos/200/301",
+                title = "1984",
+                availabilityStatus = AvailabilityStatus.AllRented,
+            ),
+            PublicationViewItem(
+                id = "3",
+                coverUrl = "https://picsum.photos/200/302",
+                title = "To Kill a Mockingbird",
+                availabilityStatus = AvailabilityStatus.Nowhere,
+            )
+        )
+
+        val sampleRecentlySeen = listOf(
+            PublicationViewItem(
+                id = "4",
+                coverUrl = "https://picsum.photos/200/303",
+                title = "Moby Dick",
+                availabilityStatus = AvailabilityStatus.Available(1),
+            ),
+            PublicationViewItem(
+                id = "5",
+                coverUrl = "https://picsum.photos/200/304",
+                title = "Pride and Prejudice",
+                availabilityStatus = AvailabilityStatus.AllRented,
+            )
+        )
     }
 }
 
-internal sealed interface HomeUiState {
-    data object Loading : HomeUiState
+internal data class HomeState(
+    val recentlyAdded: PublicationListState = PublicationListState.Loading,
+    val recentlySeen: PublicationListState = PublicationListState.Loading,
+)
 
-    data class Success(val newlyAdded: List<Book>) : HomeUiState
-
-    data class Error(val error: DataError) : HomeUiState
+internal sealed interface PublicationListState {
+    data object Loading : PublicationListState
+    data class Error(val message: String = "") : PublicationListState
+    data class Success(val items: List<PublicationViewItem>) : PublicationListState
 }

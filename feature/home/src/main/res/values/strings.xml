@@ -1,5 +1,9 @@
 <resources>
     <string name="home_title">GizBook Space</string>
-    <string name="home_newly_added">Newly added</string>
+    <string name="open_library_network">Open Library network</string>
+    <string name="home_recently_added">Recently added</string>
+    <string name="home_recently_seen">Recently seen</string>
+    <string name="home_go_to_catalogue">Go to catalogue</string>
+    <string name="home_no_recent_additions">No recent additions</string>
     <string name="home_open_settings">Settings</string>
 </resources>

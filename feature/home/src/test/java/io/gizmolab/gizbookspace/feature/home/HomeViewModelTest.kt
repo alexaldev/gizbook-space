@@ -3,10 +3,8 @@ package io.gizmolab.gizbookspace.feature.home
 import app.cash.turbine.test
 import assertk.assertThat
 import assertk.assertions.isEqualTo
-import io.gizmolab.gizbookspace.core.common.DataError
 import io.gizmolab.gizbookspace.core.testing.MainDispatcherExtension
-import io.gizmolab.gizbookspace.core.testing.TestData
-import io.gizmolab.gizbookspace.core.testing.repository.FakeBookRepository
+import io.gizmolab.gizbookspace.feature.home.presentation.PublicationViewItem
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.RegisterExtension
@@ -16,32 +14,75 @@ class HomeViewModelTest {
     @RegisterExtension
     val mainDispatcher = MainDispatcherExtension()
 
-    private val bookRepository = FakeBookRepository(books = listOf(TestData.odyssey, TestData.dune))
-
     @Test
-    fun `newly added books are shown newest first`() =
+    fun `initial state contains loaded test data for recently added and empty list for recently seen`() =
         runTest {
-            val viewModel = HomeViewModel(bookRepository)
+            val viewModel = HomeViewModel()
 
-            viewModel.uiState.test {
-                assertThat(awaitItem()).isEqualTo(HomeUiState.Success(listOf(TestData.dune, TestData.odyssey)))
+            viewModel.homeState.test {
+                val state = awaitItem()
+                assertThat(state.recentlyAdded).isEqualTo(
+                    PublicationListState.Success(HomeViewModel.sampleRecentlyAdded)
+                )
+                assertThat(state.recentlySeen).isEqualTo(
+                    PublicationListState.Success(emptyList())
+                )
             }
         }
 
     @Test
-    fun `a failed load shows the error, and retrying recovers`() =
+    fun `updating recently added state updates homeState correctly`() =
         runTest {
-            bookRepository.error = DataError.Network.NO_CONNECTION
-            val viewModel = HomeViewModel(bookRepository)
+            val viewModel = HomeViewModel()
 
-            viewModel.uiState.test {
-                assertThat(awaitItem()).isEqualTo(HomeUiState.Error(DataError.Network.NO_CONNECTION))
+            viewModel.homeState.test {
+                assertThat(awaitItem().recentlyAdded).isEqualTo(
+                    PublicationListState.Success(HomeViewModel.sampleRecentlyAdded)
+                )
 
-                bookRepository.error = null
-                viewModel.retry()
+                val newState = PublicationListState.Loading
+                viewModel.setRecentlyAddedState(newState)
 
-                assertThat(awaitItem()).isEqualTo(HomeUiState.Loading)
-                assertThat(awaitItem()).isEqualTo(HomeUiState.Success(listOf(TestData.dune, TestData.odyssey)))
+                assertThat(awaitItem().recentlyAdded).isEqualTo(newState)
+            }
+        }
+
+    @Test
+    fun `updating recently seen state updates homeState correctly`() =
+        runTest {
+            val viewModel = HomeViewModel()
+
+            viewModel.homeState.test {
+                assertThat(awaitItem().recentlySeen).isEqualTo(
+                    PublicationListState.Success(emptyList())
+                )
+
+                val seenItems = listOf(
+                    PublicationViewItem(id = "1", coverUrl = "", title = "Seen Book 1")
+                )
+                val newState = PublicationListState.Success(seenItems)
+                viewModel.setRecentlySeenState(newState)
+
+                assertThat(awaitItem().recentlySeen).isEqualTo(newState)
+            }
+        }
+
+    @Test
+    fun `loadData resets homeState to default test data`() =
+        runTest {
+            val viewModel = HomeViewModel()
+
+            viewModel.setRecentlyAddedState(PublicationListState.Loading)
+            viewModel.loadData()
+
+            viewModel.homeState.test {
+                val state = awaitItem()
+                assertThat(state.recentlyAdded).isEqualTo(
+                    PublicationListState.Success(HomeViewModel.sampleRecentlyAdded)
+                )
+                assertThat(state.recentlySeen).isEqualTo(
+                    PublicationListState.Success(emptyList())
+                )
             }
         }
 }

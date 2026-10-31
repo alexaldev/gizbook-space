@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -118,7 +119,7 @@ private fun PublicationRowCard(
 }
 
 @Composable
-private fun Availability(
+fun Availability(
     availabilityStatus: AvailabilityStatus,
     modifier: Modifier = Modifier
 ) {
@@ -193,8 +194,6 @@ private fun textForPublicationType(context: Context, type: PublicationType) = wh
     PublicationType.Brochure -> context.getString(R.string.brochure)
 }
 
-
-
 @Composable
 fun PublicationCover(
     modifier: Modifier = Modifier,
@@ -206,17 +205,26 @@ fun PublicationCover(
         modifier = modifier.background(MaterialTheme.colorScheme.surface),
         contentAlignment = Alignment.Center
     ) {
-        AsyncImage(
-            model = ImageRequest.Builder(context)
-                .data(url)
-                .crossfade(true)
-                .build(),
-            placeholder = painterResource(R.drawable.ic_book),
-            error = painterResource(R.drawable.ic_book),
-            contentDescription = "Publication Cover",
-            contentScale = ContentScale.Crop,
-            alignment = Alignment.Center
-        )
+        if (url.isBlank()) {
+            Icon(
+                painter = painterResource(R.drawable.ic_book),
+                contentDescription = "Publication Cover",
+                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+            )
+        } else {
+            AsyncImage(
+                model = ImageRequest.Builder(context)
+                    .data(url)
+                    .crossfade(true)
+                    .build(),
+                placeholder = painterResource(R.drawable.ic_book),
+                error = painterResource(R.drawable.ic_book),
+                contentDescription = "Publication Cover",
+                contentScale = ContentScale.Crop,
+                alignment = Alignment.Center,
+                modifier = Modifier.fillMaxSize()
+            )
+        }
     }
 }
 
@@ -237,4 +245,3 @@ private fun PublicationRowCardPreview() {
         )
     }
 }
-

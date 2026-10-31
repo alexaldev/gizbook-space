@@ -19,3 +19,7 @@ local.properties
 # OS generated
 .DS_Store
 Thumbs.db
+
+# Ignored directories
+api/
+
