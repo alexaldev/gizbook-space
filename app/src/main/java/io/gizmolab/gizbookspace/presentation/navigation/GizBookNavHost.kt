@@ -45,7 +45,9 @@ fun GizBookNavHost(
         )
         searchScreen()
         catalogueScreen()
-        librariesScreen()
+        librariesScreen(
+            onLibraryClick = {}
+        )
         favoritesScreen(onBookClick = onBookClick)
 
         publicationDetailsScreen(

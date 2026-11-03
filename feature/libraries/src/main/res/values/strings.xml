@@ -1,3 +1,4 @@
 <resources>
     <string name="libraries_title">Libraries</string>
+    <string name="network_libraries">Network Libraries</string>
 </resources>
