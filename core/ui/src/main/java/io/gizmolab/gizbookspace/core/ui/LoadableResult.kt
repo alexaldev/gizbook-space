@@ -1,30 +1,11 @@
 package io.gizmolab.gizbookspace.core.ui
 
-import android.R.attr.data
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.gizmolab.gizbookspace.core.common.DataError
-import io.gizmolab.gizbookspace.core.ui.LoadableState
 import kotlinx.coroutines.flow.StateFlow
-
-/**
- * Generic sealed interface representing an asynchronous loadable UI state.
- */
-sealed interface LoadableState<out T> {
-    data object Loading : LoadableState<Nothing>
-    data class Success<T>(val data: T) : LoadableState<T>
-    data class Error(val error: DataError) : LoadableState<Nothing>
-}
-/**
- * Generic sealed interface representing an asynchronous loadable UI state.
- */
-sealed interface LoadableListState<out T> {
-    data object Loading : LoadableListState<Nothing>
-    data class Success<T>(val data: List<T>) : LoadableListState<T>
-    data class Error(val error: DataError) : LoadableListState<Nothing>
-}
 
 /**
  * A generic Composable for handling [LoadableState] of any type [T].
@@ -76,7 +57,8 @@ fun <T> LoadableResult(
 }
 
 /**
- * StateFlow overload for [LoadableResult].
+ * A generic Composable for handling [LoadableListState] of type [T].
+ * Displays loading, error, or success content based on the current state.
  */
 @Composable
 @Suppress("LongParameterList")
@@ -90,8 +72,7 @@ fun <T> LoadableListResult(
     },
     successContent: @Composable (data: List<T>) -> Unit,
 ) {
-
-    when(state) {
+    when (state) {
         is LoadableListState.Error -> errorContent(state.error)
         LoadableListState.Loading -> loadingContent()
         is LoadableListState.Success -> successContent(state.data)
@@ -99,7 +80,7 @@ fun <T> LoadableListResult(
 }
 
 /**
- * StateFlow overload for [LoadableResult].
+ * StateFlow overload for [LoadableListResult].
  */
 @Composable
 @Suppress("LongParameterList")
@@ -123,8 +104,6 @@ fun <T> LoadableListResult(
         successContent = successContent,
     )
 }
-
-
 
 /**
  * A specialized Composable for handling [LoadableState] containing a [List] of [T].
@@ -159,7 +138,7 @@ fun <T> ListResult(
 }
 
 /**
- * A specialized Composable for handling [LoadableState] containing a [List] of [T].
+ * A specialized Composable for handling [LoadableListState] containing items of type [T].
  * Handles Loading, Error, Empty list, and Non-empty list states seamlessly.
  */
 @Composable
@@ -191,12 +170,41 @@ fun <T> ListResult(
 }
 
 /**
- * StateFlow overload for [ListResult].
+ * StateFlow overload for [ListResult] with [LoadableState].
  */
 @Composable
 @Suppress("LongParameterList")
 fun <T> ListResult(
     state: StateFlow<LoadableState<List<T>>>,
+    modifier: Modifier = Modifier,
+    onRetry: (() -> Unit)? = null,
+    emptyContent: (@Composable () -> Unit)? = null,
+    loadingContent: @Composable () -> Unit = { LoadingState(modifier = modifier) },
+    errorContent: @Composable (DataError) -> Unit = { error ->
+        ErrorState(error = error, onRetry = onRetry, modifier = modifier)
+    },
+    successContent: @Composable (items: List<T>) -> Unit,
+) {
+    val currentState by state.collectAsStateWithLifecycle()
+    ListResult(
+        state = currentState,
+        modifier = modifier,
+        onRetry = onRetry,
+        emptyContent = emptyContent,
+        loadingContent = loadingContent,
+        errorContent = errorContent,
+        successContent = successContent,
+    )
+}
+
+/**
+ * StateFlow overload for [ListResult] with [LoadableListState].
+ */
+@Composable
+@Suppress("LongParameterList")
+@JvmName("ListResultLoadableListState")
+fun <T> ListResult(
+    state: StateFlow<LoadableListState<T>>,
     modifier: Modifier = Modifier,
     onRetry: (() -> Unit)? = null,
     emptyContent: (@Composable () -> Unit)? = null,
