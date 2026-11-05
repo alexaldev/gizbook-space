@@ -2,6 +2,8 @@ package io.gizmolab.gizbookspace.feature.home
 
 import androidx.lifecycle.ViewModel
 import io.gizmolab.gizbookspace.core.model.AvailabilityStatus
+import io.gizmolab.gizbookspace.core.ui.LoadableListState
+import io.gizmolab.gizbookspace.core.ui.LoadableState
 import io.gizmolab.gizbookspace.feature.home.presentation.PublicationViewItem
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -18,20 +20,20 @@ internal class HomeViewModel : ViewModel() {
 
     fun loadData() {
         homeState.value = HomeState(
-            recentlyAdded = PublicationListState.Success(
-                items = sampleRecentlyAdded,
+            recentlyAdded = LoadableListState.Success(
+                data = sampleRecentlyAdded,
             ),
-            recentlySeen = PublicationListState.Success(
-                items = emptyList(),
+            recentlySeen = LoadableListState.Success(
+                data = emptyList(),
             )
         )
     }
 
-    fun setRecentlyAddedState(state: PublicationListState) {
+    fun setRecentlyAddedState(state: LoadableListState<PublicationViewItem>) {
         homeState.update { it.copy(recentlyAdded = state) }
     }
 
-    fun setRecentlySeenState(state: PublicationListState) {
+    fun setRecentlySeenState(state: LoadableListState<PublicationViewItem>) {
         homeState.update { it.copy(recentlySeen = state) }
     }
 
@@ -75,12 +77,6 @@ internal class HomeViewModel : ViewModel() {
 }
 
 internal data class HomeState(
-    val recentlyAdded: PublicationListState = PublicationListState.Loading,
-    val recentlySeen: PublicationListState = PublicationListState.Loading,
+    val recentlyAdded: LoadableListState<PublicationViewItem> = LoadableListState.Loading,
+    val recentlySeen: LoadableListState<PublicationViewItem> = LoadableListState.Loading,
 )
-
-internal sealed interface PublicationListState {
-    data object Loading : PublicationListState
-    data class Error(val message: String = "") : PublicationListState
-    data class Success(val items: List<PublicationViewItem>) : PublicationListState
-}

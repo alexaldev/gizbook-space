@@ -4,6 +4,7 @@ import app.cash.turbine.test
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import io.gizmolab.gizbookspace.core.testing.MainDispatcherExtension
+import io.gizmolab.gizbookspace.core.ui.LoadableListState
 import io.gizmolab.gizbookspace.feature.home.presentation.PublicationViewItem
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
@@ -22,10 +23,10 @@ class HomeViewModelTest {
             viewModel.homeState.test {
                 val state = awaitItem()
                 assertThat(state.recentlyAdded).isEqualTo(
-                    PublicationListState.Success(HomeViewModel.sampleRecentlyAdded)
+                    LoadableListState.Success(HomeViewModel.sampleRecentlyAdded)
                 )
                 assertThat(state.recentlySeen).isEqualTo(
-                    PublicationListState.Success(emptyList())
+                    LoadableListState.Success(emptyList())
                 )
             }
         }
@@ -37,10 +38,10 @@ class HomeViewModelTest {
 
             viewModel.homeState.test {
                 assertThat(awaitItem().recentlyAdded).isEqualTo(
-                    PublicationListState.Success(HomeViewModel.sampleRecentlyAdded)
+                    LoadableListState.Success(HomeViewModel.sampleRecentlyAdded)
                 )
 
-                val newState = PublicationListState.Loading
+                val newState = LoadableListState.Loading
                 viewModel.setRecentlyAddedState(newState)
 
                 assertThat(awaitItem().recentlyAdded).isEqualTo(newState)
@@ -54,13 +55,13 @@ class HomeViewModelTest {
 
             viewModel.homeState.test {
                 assertThat(awaitItem().recentlySeen).isEqualTo(
-                    PublicationListState.Success(emptyList())
+                    LoadableListState.Success(emptyList())
                 )
 
                 val seenItems = listOf(
                     PublicationViewItem(id = "1", coverUrl = "", title = "Seen Book 1")
                 )
-                val newState = PublicationListState.Success(seenItems)
+                val newState = LoadableListState.Success(seenItems)
                 viewModel.setRecentlySeenState(newState)
 
                 assertThat(awaitItem().recentlySeen).isEqualTo(newState)
@@ -72,16 +73,16 @@ class HomeViewModelTest {
         runTest {
             val viewModel = HomeViewModel()
 
-            viewModel.setRecentlyAddedState(PublicationListState.Loading)
+            viewModel.setRecentlyAddedState(LoadableListState.Loading)
             viewModel.loadData()
 
             viewModel.homeState.test {
                 val state = awaitItem()
                 assertThat(state.recentlyAdded).isEqualTo(
-                    PublicationListState.Success(HomeViewModel.sampleRecentlyAdded)
+                    LoadableListState.Success(HomeViewModel.sampleRecentlyAdded)
                 )
                 assertThat(state.recentlySeen).isEqualTo(
-                    PublicationListState.Success(emptyList())
+                    LoadableListState.Success(emptyList())
                 )
             }
         }
