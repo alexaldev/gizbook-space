@@ -1,4 +1,9 @@
 <resources>
     <string name="libraries_title">Libraries</string>
     <string name="network_libraries">Network Libraries</string>
+    <string name="library_contact_details">Contact Details</string>
+    <string name="library_address">Address</string>
+    <string name="library_phone">Phone</string>
+    <string name="library_email">Email</string>
+    <string name="library_website">Website</string>
 </resources>
